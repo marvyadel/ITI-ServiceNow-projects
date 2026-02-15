@@ -1,0 +1,124 @@
+<html>
+    <body>
+        <script>
+            let library = [];
+
+function addBook() {
+  let title = prompt("Enter book title:");
+  let author = prompt("Enter author name:");
+  let copies = parseInt(prompt("Enter number of copies:"));
+
+  if (!title || isNaN(copies)) {
+    alert("Invalid input. Title cannot be empty and copies must be a number");
+    return;
+  }
+
+  let existingBook = library.find(b => b.title.toLowerCase() === title.toLowerCase());
+
+  if (existingBook) {
+    existingBook.availableCopies += copies;
+    alert("Book exists. Added copies to stock");
+  } 
+  else {
+    let newBook = {
+      title: title,
+      author: author,
+      availableCopies: copies,
+      borrowedCopies: 0,
+      borrowCount: 0
+    };
+    library.push(newBook);
+    alert("New book added successfully");
+  }
+}
+
+function borrowBook() {
+  let title = prompt("Enter the title of the book to borrow:").toLowerCase();
+  let book = library.find(b => b.title.toLowerCase() === title);
+
+  if (!book) {
+    alert("Error: Book not found");
+  } else if (book.availableCopies === 0) {
+    alert("Sorry, this book is currently out of stock");
+  } else {
+    book.availableCopies--;
+    book.borrowedCopies++;
+    book.borrowCount++;
+    alert("Book borrowed successfully");
+  }
+}
+
+function returnBook() {
+  let title = prompt("Enter the title of the book to return:").toLowerCase();
+  let book = library.find(b => b.title.toLowerCase() === title);
+
+  if (book && book.borrowedCopies > 0) {
+    book.availableCopies++;
+    book.borrowedCopies--;
+    alert("Book returned successfully");
+  } else {
+    alert("This book was not borrowed or does not exist");
+  }
+}
+
+function calculateTotals() {
+  let totalAvailable = 0;
+  let totalBorrowed = 0;
+  
+  library.forEach(book => {
+    totalAvailable += book.availableCopies;
+    totalBorrowed += book.borrowedCopies;
+  });
+  
+  return { totalAvailable, totalBorrowed };
+}
+
+function showReport() {
+  if (library.length === 0) {
+    alert("The library is empty.");
+    return;
+  }
+
+  let report = "Library Report ";
+  
+  library.forEach(book => {
+    let status = "";
+    if (book.availableCopies > 2) status = "Available";
+    else if (book.availableCopies >= 1) status = "Limited";
+    else status = "Out of Stock";
+
+    report += `Title: ${book.title} | Author: ${book.author}\n`;
+    report += `Status: [${status}] | Available: ${book.availableCopies} | Borrowed: ${book.borrowedCopies} (Total times borrowed: ${book.borrowCount})\n\n`;
+  });
+
+  let totals = calculateTotals();
+  report += `Total Available in Library: ${totals.totalAvailable}\n`;
+  report += `Total Currently Borrowed: ${totals.totalBorrowed}`;
+  
+  alert(report);
+}
+
+function mainMenu() {
+  let choice;
+  do {
+    choice = prompt(
+      "Library Menu:\n1 → Add New Book\n2 → Borrow Book\n3 → Return Book\n4 → Show Library Report\n5 → Exit"
+    );
+
+    switch (choice) {
+      case "1": addBook(); break;
+      case "2": borrowBook(); break;
+      case "3": returnBook(); break;
+      case "4": showReport(); break;
+      case "5": alert("Goodbye!"); break;
+      default: alert("Invalid choice, try again.");
+    }
+  } while (choice !== "5");
+}
+
+mainMenu();
+             
+            
+        </script>
+    </body>
+</html>

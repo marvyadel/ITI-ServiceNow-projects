@@ -1,0 +1,176 @@
+<script>
+   
+
+// TASK ONE
+// input = prompt("who's there?");
+// if(input == "Admin"){
+//     let password = prompt("password?");
+//     if(password == "TheMaster"){
+//         alert("Welcome!");
+//     }else if(password == "" || password == null){
+//         alert("Canceled");
+//     }else{
+//         alert("Wrong password");
+//     }
+// }
+//     else if(input == "" || input == null){
+//         alert("Canceled");
+//     }else{
+//         alert("I don't know you");}
+
+
+// for(let i=0; i<10; i++){
+//     if(i%2==0) continue;
+//     alert(i);
+// }   
+
+
+
+
+ //TASK TWO
+// let input ;
+//     do{
+//         input=prompt("Enter a number");    }
+//         while(input <= 100 && input !== null); 
+//     alert("try again!");
+
+//     if(input > 100){
+//         alert("good job!");
+//     }
+
+
+
+ //TASK THREE
+ 
+// let n = 10;
+// for(let i=2; i<=n; i++){
+//     let prime = true;
+//     for(let j=2; j<i; j++){
+//         if(i%j==0){
+//             prime = false;
+//         }
+//     }
+//     if(prime){ 
+//         alert(i);
+//     }
+// }
+
+
+
+//TASK FOUR
+
+let Username= prompt('enter your name');
+let age= prompt('enter your age');
+let grades = [];
+let input;
+
+   do{
+    input=prompt('enter your grades must be a number');
+    if(input==="stop"&& grades.length < 3){
+        alert('you must enter at least three grades');
+        
+    }
+    else if(input === 'stop'){
+        break;
+    }
+        else if(input < 0 || input > 100){
+            alert('grade must be between 0 and 100');
+        }
+       
+       
+        else{
+            grades.push(input);
+           }   
+        
+    }
+    while(true);
+   alert('grades are: ' + grades);
+
+
+   let student = {
+    name: Username,
+    age: age,
+    grades: grades
+   }    
+   alert('student name: ' + student.name + '\n' + 'student age: ' + student.age + '\n' + 'student grades: ' + student.grades);
+  
+function calculateAverage(grades){
+    let sum =0;
+    for(let i=0; i<grades.length; i++){
+        sum += parseFloat(grades[i]);
+    }
+    return sum / grades.length;
+}
+function findHighestGrade(grades){
+    let highest = grades[0];
+    for(let i=1; i<grades.length; i++){
+        if(grades[i] > highest){
+            highest = grades[i];
+        }
+    }
+    return highest;
+}
+function findLowestGrade(grades){
+    let lowest = grades[0];
+    for(let i=1; i<grades.length; i++){
+        if(grades[i] < lowest){
+            lowest = grades[i];
+        }
+    }
+    return lowest;
+}
+let totalGrades= student.grades.length;
+alert('total grades: ' + totalGrades + '\n' + 'average grade: ' + calculateAverage(student.grades) + '\n' + 'highest grade: ' + findHighestGrade(student.grades) + '\n' + 'lowest grade: ' + findLowestGrade(student.grades));
+alert('student name: ' + student.name + '\n' + 'student age: ' + student.age + '\n' + 'student grades: ' + student.grades);
+ 
+if(calculateAverage(student.grades) >= 90){
+    alert('grade: A');
+}
+else if(calculateAverage(student.grades) >= 80){
+    alert('grade: B');
+}
+else if(calculateAverage(student.grades) >= 70){
+    alert('grade: C');
+}
+else if(calculateAverage(student.grades) >= 60){
+    alert('grade: D');
+}
+else{
+    alert('grade: F');
+}
+
+anoterStudent = prompt("do you want to enter another student? yes or no");
+if(anoterStudent === "yes"){
+    location.reload();
+}
+else{
+    alert("thank you for using the student grade calculator!");
+}
+
+
+
+
+
+
+// //TASK FIVE
+// function power(x,n){
+//     let result =1;
+//     for(let i=0; i<n; i++){
+//         result *= x;
+//     }
+// return result;
+
+// }
+// alert(power(3,2));
+// alert(power(3,3));
+// alert(power(1,100));
+
+
+
+
+   
+    
+
+    
+
+</script>

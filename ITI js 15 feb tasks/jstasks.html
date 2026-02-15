@@ -1,0 +1,120 @@
+<!-- task1 p.g24 js part 3 -->
+
+<!-- <html>
+    <body>
+        <div class="container">
+           <h2>My Tasks</h2>
+           <input type="text" id="taskInput" placeholder="Enter a new task">
+        <button id="addBtn">Add Task</button>
+  
+         <p>Total Tasks: <span id="taskCount">0</span></p>
+  
+          <ul id="taskList"></ul>
+    
+        </div>
+ <script>
+   
+const taskInput = document.getElementById('taskInput');
+const addBtn = document.getElementById('addBtn');
+const taskList = document.getElementById('taskList');
+const taskCountLabel = document.getElementById('taskCount');
+
+let count = 0;
+
+function addTask() {
+  const taskText = taskInput.value;
+
+  if (taskText === "") {
+    alert("Please enter a task");
+    return;
+  }
+  const li = document.createElement('li');
+  li.textContent = taskText;
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.textContent = "Delete";
+
+  li.addEventListener('click', function() {
+    li.classList.toggle('completed');
+      });
+
+  deleteBtn.addEventListener('click', function(event) {
+    event.stopPropagation(); 
+    li.remove();
+    updateCount(-1);
+  });
+
+  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
+
+  taskInput.value = "";
+  updateCount(1);
+}
+
+function updateCount(amount) {
+  count += amount;
+  taskCountLabel.textContent = count;
+}
+
+
+addBtn.addEventListener('click', addTask);
+ </script>
+</body>
+</html> -->
+
+
+
+
+<!-- task2 p.g30 js part 3 -->
+<!-- <html>
+    <body>
+        <script>
+            function validatePassword(password) {
+  try {
+    if (password.length < 8) {
+      throw new Error("Password must be at least 8 characters");
+    }
+    console.log("Password is valid");
+    return true;
+
+  } catch (error) {
+    console.error("Validation Error: " + error.message);
+    return false;
+  }
+}
+
+validatePassword("12345");       
+
+        </script>
+    </body>
+</html> -->
+ 
+
+
+
+<!-- task 3 p.g42 js part 3 -->
+ <html>
+    <bod>
+        <script>
+            function createSecretMsg(initialMessage) {
+               let secretMessage = initialMessage;
+
+  return {
+    updateMessage: function(newMessage) {
+      secretMessage = newMessage;
+      console.log("Secret updated successfully");
+    },
+
+    readMessage: function() {
+      return "The secret is: " + secretMessage;
+    }
+  };
+}
+const myMsg = createSecretMsg("SHSHSHSHS");
+
+console.log(myMsg.readMessage()); 
+myMsg.updateMessage("I am Marvy");
+console.log(myMsg.readMessage()); 
+        </script>
+    </bod>
+ </html>
