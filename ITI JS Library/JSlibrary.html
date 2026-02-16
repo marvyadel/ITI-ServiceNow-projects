@@ -9,7 +9,7 @@ function addBook() {
   let copies = parseInt(prompt("Enter number of copies:"));
 
   if (!title || isNaN(copies)) {
-    alert("Invalid input. Title cannot be empty and copies must be a number");
+    alert("Title cannot be empty and copies must be a number");
     return;
   }
 
@@ -28,7 +28,7 @@ function addBook() {
       borrowCount: 0
     };
     library.push(newBook);
-    alert("New book added successfully");
+    alert("New book added ");
   }
 }
 
@@ -44,18 +44,18 @@ function borrowBook() {
     book.availableCopies--;
     book.borrowedCopies++;
     book.borrowCount++;
-    alert("Book borrowed successfully");
+    alert("Book borrowed ");
   }
 }
 
 function returnBook() {
-  let title = prompt("Enter the title of the book to return:").toLowerCase();
+  let title = prompt("Enter the title of the book to return ").toLowerCase();
   let book = library.find(b => b.title.toLowerCase() === title);
 
   if (book && book.borrowedCopies > 0) {
     book.availableCopies++;
     book.borrowedCopies--;
-    alert("Book returned successfully");
+    alert("Book returned ");
   } else {
     alert("This book was not borrowed or does not exist");
   }
@@ -75,7 +75,7 @@ function calculateTotals() {
 
 function showReport() {
   if (library.length === 0) {
-    alert("The library is empty.");
+    alert("The library is empty");
     return;
   }
 
@@ -102,7 +102,7 @@ function mainMenu() {
   let choice;
   do {
     choice = prompt(
-      "Library Menu:\n1 → Add New Book\n2 → Borrow Book\n3 → Return Book\n4 → Show Library Report\n5 → Exit"
+      "Library Menu:\n1  Add New Book\n2  Borrow Book\n3  Return Book\n4  Show Library Report\n5  Exit"
     );
 
     switch (choice) {
@@ -111,7 +111,7 @@ function mainMenu() {
       case "3": returnBook(); break;
       case "4": showReport(); break;
       case "5": alert("Goodbye!"); break;
-      default: alert("Invalid choice, try again.");
+      default: alert("Invalid choice, try again");
     }
   } while (choice !== "5");
 }
