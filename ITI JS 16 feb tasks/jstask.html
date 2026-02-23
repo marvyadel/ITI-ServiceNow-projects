@@ -1,0 +1,91 @@
+
+
+<!-- tast p.g62 -->
+
+
+<!-- <html>
+    <body>
+        <script>
+            // The "Fake" Weather Engine
+const getFakeWeather = (city) => {
+  return new Promise((resolve, reject) => {
+    // Show loading state in the console/UI
+    console.log("Fetching weather data...");
+
+    setTimeout(() => {
+      if (city.toLowerCase() === 'paris') {
+        resolve({
+          city: "Paris",
+          temp: "18°C",
+          condition: "Cloudy"
+        });
+      } else {
+        reject(new Error("City not found. Please try 'Paris'."));
+      }
+    }, 2000); // The 2-second delay
+  });
+};
+
+// The Async Function to handle the UI flow
+async function handleWeatherRequest(cityInput) {
+  try {
+    // Wait for the promise to resolve
+    const data = await getFakeWeather(cityInput);
+    
+    // SUCCESS path
+    console.log("Success!", data);
+    alert(`Success! The weather in ${data.city} is ${data.temp}.`);
+    
+  } catch (error) {
+    // ERROR path
+    console.error("Error:", error.message);
+    alert(error.message);
+  } finally {
+    console.log("Request finished.");
+  }
+}
+
+// Triggering the function
+handleWeatherRequest("Paris"); // Try changing this to "London" to see the error
+        </script>
+    </body>
+</html> -->
+
+
+
+
+
+<!-- task p.g87 -->
+<!-- <html>
+    <body>
+        <script>
+          fetch (`https://jsonplaceholder.typicode.com/todos`)
+                 .then(res=> res.json())
+                 .then(todo=>{
+                  const completedCount = todos.filter(t=> t.completed).length;
+                  const longTitles = todos
+                     .filter(t=>t.title.length>20)
+                     .map(t=> t.title);
+                  const mappedDate=todos.map(t=>({
+                    id:t.id,
+                    titlelength: t.title.length
+                  }));
+                  console.log("completed todos:" completedCount);
+                  console.log("titles >20 chars:", longTitles);
+                  console.log("mapped data :" mappedDate);
+                 })      
+                 .catch(err=> console.error("error",err));
+                    
+              
+        </script>
+    </body>
+</html> -->
+
+
+
+
+
+
+
+
+

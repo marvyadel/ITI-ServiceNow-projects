@@ -1,0 +1,88 @@
+.all {
+             height: 80vh;
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+ .all img {
+           height: 100%;
+            width: 100%;
+            object-fit: cover;
+           
+            animation: zoom 6s ease;
+            
+        }
+
+
+
+@keyframes zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.all .caption .title h2{
+   color: black;
+  padding-top: 80px;
+  padding-left:30px ;
+  font-style: italic;
+  
+
+}
+
+.all .caption {
+  z-index: 2;
+ top: 80%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ text-align: center;
+  position: absolute;
+  color: white;
+  
+}
+
+.all .caption h1 {
+  font-size: 60px;
+  color: white;
+  animation: fadeDown 1.5s ease;
+
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.all .caption p {
+  font-size: 20px;
+  animation: fadeUp 1.5s ease;
+  color: white;
+
+  
+}
+
+
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

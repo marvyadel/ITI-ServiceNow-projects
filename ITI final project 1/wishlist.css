@@ -1,0 +1,51 @@
+.wishlist {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+ .wishlist img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            animation: zoom 6s ease;
+        }
+
+
+
+@keyframes zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.wishlist .caption {
+  z-index: 2;
+  bottom: 40%;
+     padding-bottom: 200px;
+  padding-left: 90vh;
+  
+}
+
+.wishlist .caption h1 {
+  font-size: 60px;
+  color: white;
+  animation: fadeDown 1.5s ease;
+  
+
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

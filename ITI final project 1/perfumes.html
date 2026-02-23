@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blush & Bloom | Perfumes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+        rel="stylesheet"><!--Font link-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css"
+        integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .filterbutton {
+            transition: 0.4s ease;
+
+        }
+
+        .filterbutton:hover {
+
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--Navbar-->
+    <nav class="navbar navbar-expand-lg position-absolute w-100 navbar-dark py-3">
+        <div class="container">
+            <!--<a href="#" class="navbar-brand"></a>-->
+            <span class="logo"><img src="blush-bloom-logo-beige (1).png"></span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="navmenu">
+                <div class="offcanvas-header">
+                    <button type="button" class="btn-close fw-bold " data-bs-dismiss="offcanvas">X</button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto gap-3">
+                        <div class="dropdown">
+                            <a class="btn btn-secondary dropdown-toggle" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Our Products
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="candles.html">Scented Candles</a></li>
+                                <li><a class="dropdown-item" href="perfumes.html">Perfumes</a></li>
+                                <li><a class="dropdown-item" href="allproducts.html">All Products</a></li>
+                            </ul>
+                        </div>
+                        <li class="nav-item">
+                            <a href="about_us.html" class="nav-link">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="offers.html" class="nav-link">Offers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact_us.html" class="nav-link">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="wishlist.html" class="nav-link"><i class="fa-regular fa-heart"></i></a>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasCart" aria-controls="cartCanvas" id="offcanvasCartIcon">
+                                <i class="fa-solid fa-lg fa-bag-shopping"></i>
+                                <span id="cart-badge" class="badge" style="font-size:15px;">0</span>
+                            </button>
+                        </li>
+
+                        
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </nav>
+    <section class="hero-section perfumes-hero text-light d-flex align-items-center text-left py-5">
+
+
+        <img src="perfumtup.jpg" class="hero-img" alt="Perfumes Banner">
+
+        <div class="container">
+            <nav aria-label="breadcrumb" class="pt-5 mt-5">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="homePage.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="allproducts.html">Our Products</a></li>
+                    <li class="breadcrumb-item active text-light" aria-current="page">Perfumes</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="toolbar">
+        <div class="container">
+            <div class="row align-items-center text-center">
+                <div class="col-4 text-start">
+                    <p class="mt-3">Perfumes</p>
+
+                </div>
+
+                <div class="col-4">
+
+                    <p class="mb-0" id="product-count">27 Products</p>
+                </div>
+
+
+                <div class="col-4 text-end">
+                    <div class="dropdown">
+                        <button class="btn toolbar_btn dropdown-toggle py-3" data-bs-toggle="dropdown">Sort By</button>
+
+                        <ul class="dropdown-menu dropdown-menu-end sortdropdown">
+                            <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                            <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                            <li><a class="dropdown-item" href="#">Best Selling</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="perfumes_shop">
+        <div class="container mt-5">
+
+            <!----------------row 1------------------------------------->
+            <div class="row">
+
+                <div class="col-lg-3 filters">
+                    <h3>Filters</h3>
+                    <button class="btn mt-3 bg-light removefilterbutton" id="removefilter-button">REMOVE
+                        FILTERS</button>
+
+                    <h5 class="fw-bold mt-5 scentfilters">By Fragrance Family</h5>
+                    <ul class="pt-3 list-unstyled">
+                        <li class="mb-2">
+                            <input type="checkbox" id="floral" data-family="floral">
+                            <label for="floral">Floral (<span id="count-floral">3</span>)</label>
+                        </li>
+                        <li class="mb-2">
+                            <input type="checkbox" id="vanilla" data-family="vanilla">
+                            <label for="vanilla">Vanilla (<span id="count-vanilla">10</span>)</label>
+                        </li>
+                        <li class="mb-2">
+                            <input type="checkbox" id="clean" data-family="clean">
+                            <label for="clean">Clean (<span id="count-clean">2</span>)</label>
+                        </li>
+                    </ul>
+
+                    <h5 class="fw-bold mt-5">By Price</h5>
+                    <input type="range" min="600" max="2500" value="600" class="priceFilter" id="priceFilter" />
+
+                    <div class="d-flex justify-content-between">
+                        <span>600 EGP</span>
+                        <div>Price: <span id="priceStart"></span> </div>
+                        <span>2500 EGP</span>
+                    </div>
+
+                    <button class="btn mt-3  filterbutton" id="filter-button">FILTER</button>
+
+                </div>
+
+
+                <div class="col-lg-9 "><!--products part-->
+                    <div class="row g-4" id="products-container"><!--container start-->
+                        <!--products from-->
+                    </div><!--end of container-->
+                    <!-------------------------------------------------------------------------pagination-->
+                    
+                    <!------------------------------------------------->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!---------------------------------------cart offcanvas--------------------------------------------------------->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasLabel">
+        <div class="offcanvas-header">
+            <h4 class="offcanvas-title py-3 fw-bold" id="offcanvasLabel">Cart</h4>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body cart-body">
+
+            <div id="card_container" class="card-items"> </div>
+            <button id="checkoutBtn" class="btn btn-dark w-100 mt-3">
+                Proceed To Checkout
+            </button>
+        </div>
+
+    </div>
+
+
+    <!---------------------------------------------------------------------------------------------------------------------------->
+
+
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start mt-5 text-muted footercolor w-100">
+        <!-- Section: Social media -->
+        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom socialmedia">
+            <!-- Left -->
+            <div class="me-5 d-none d-lg-block">
+                <span>Get connected with us on social networks:</span>
+            </div>
+            <!-- Left -->
+
+            <!-- Right -->
+            <div>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-tiktok "></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+
+            </div>
+            <!-- Right -->
+        </section>
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section class="footerlinks">
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            <i class="fas fa-gem me-3"></i>Blush & Bloom
+                        </h6>
+                        <p>
+
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Products
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Candles</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Fragrances</a>
+                        </p>
+                        <p>
+                            <a href="FAQs.html" class="text-reset">FAQs</a>
+                        </p>
+                        <p>
+                            <a href="about_us.html" class="text-reset">About Us</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+                        <p><i class="fas fa-home me-3"></i> New Cairo, Egypt</p>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i>
+                            blush&bloom@gmail.com
+                        </p>
+                        <p><i class="fas fa-phone me-3"></i> + 010 265 673 22</p>
+                        <!-- <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>-->
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+
+    </footer>
+    <!-- Footer -->
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/regular.min.js"
+        integrity="sha512-Zq4D1wxoa4GRA5ejM+34rZkeuuKX8Xq9rIsfsX2yH3NKG4SyJT8BjLFIIQSgN7F8oe2IIHlGbVsDzdTgjB1lgA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script >const SUPABASE_URL = 'https://zethhpxkrknxetxlvbvx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpldGhocHhrcmtueGV0eGx2YnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0NDg3MzUsImV4cCI6MjA4NzAyNDczNX0.3bJHAwuu4GBpOdVMYYf1pycuRpQNh71dBnAwaIMfWIQ';
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function getSessionId() {
+    let id = localStorage.getItem('bb_session');
+
+    if (!id) {
+        id = 'sess_' + Math.random().toString(36).slice(2, 14) + '_' + Date.now();
+        localStorage.setItem('bb_session', id);
+    }
+
+    return id;
+}
+
+const SESSION_ID = getSessionId();
+
+
+let products = [];
+async function getProductsDB() {
+    const database = await db.from("perfumes").select("*");
+
+    if (database.error) {
+        console.log(database.error);
+        return;
+    }
+
+    const data = database.data;
+    products = data;
+    displayFilteredProducts(products);
+    updateProductCount();
+
+
+    const counts = familyCount();
+    document.getElementById("count-floral").textContent = counts.floral;
+    document.getElementById("count-vanilla").textContent = counts.vanilla;
+    document.getElementById("count-clean").textContent = counts.clean;
+
+
+
+}
+getProductsDB();
+
+
+function updateProductCount() {
+    document.getElementById("product-count").textContent = products.length + " Products";
+}
+
+
+
+//------------------------------------------cart---------------------------------------------------------------------//
+
+
+async function addToCart(product) {
+
+    const existing = await db.from("cart_items").select("id, quantity").eq("session_id", SESSION_ID).eq("product_id", product.id);
+
+    if (existing.error) {
+        console.log(existing.error);
+        return;
+    }
+    if (existing.data.length > 0) {
+        const row = existing.data[0];
+
+        const update = await db
+            .from("cart_items")
+            .update({ quantity: row.quantity + 1 })
+            .eq("id", row.id);
+
+        if (update.error) {
+            console.log("error", update.error);
+            return;
+        }
+
+        console.log("quantity increased :", product.name);
+        return;
+    }
+
+    const insert = await db.from("cart_items")
+        .insert([{
+            session_id: SESSION_ID,
+            product_id: product.id,
+            name: product.name,
+            family: product.family,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        }]);
+
+    if (insert.error) {
+        console.log(insert.error);
+        return;
+    }
+
+
+}
+
+async function getCart() {
+
+    const cart = await db.from("cart_items").select("*").eq("session_id", SESSION_ID);
+
+    if (cart.error) {
+        console.log(cart.error);
+        return;
+    }
+    console.log(cart.data);
+    return cart.data;
+
+}
+
+async function updateBadge() {
+    const items = await getCart();
+    const badge = document.getElementById("cart-badge");
+
+    let total = 0;
+    for (let i = 0; i < items.length; i++) {
+        total = total + items[i].quantity;
+    }
+    badge.textContent = total;
+
+}
+
+
+async function setQuantity(id, newQty) {
+    if (newQty <= 0) {
+        await db.from("cart_items").delete().eq("id", id);
+        return;
+    }
+
+    await db.from("cart_items")
+        .update({ quantity: newQty })
+        .eq("id", id);
+}
+
+
+function displayCart(cartItems) {
+
+    const container = document.getElementById("card_container");
+    container.innerHTML = "";
+    if (cartItems.length === 0) {
+        container.innerHTML = `
+        <p class="text-center text-muted mt-4">Cart is Empty</p>`;
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        checkoutBtn.disabled = true;
+        updateBadge();
+        return;
+    }
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    checkoutBtn.disabled = false;
+
+    let totalPrice = 0;
+
+    for (let i = 0; i < cartItems.length; i++) {
+        const item = cartItems[i];
+        totalPrice = totalPrice + item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "d-flex align-items-center gap-3 mb-3 p-2 border rounded";
+        div.innerHTML = `
+            <img src="${item.image}" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+            <div class="flex-grow-1">
+                <div class="fw-semibold">${item.name}</div>
+                <div class="text-muted small">${item.price} EGP each</div>
+                <div class="d-flex align-items-center gap-2 mt-1">
+                    <button class="btn btn-sm btn-outline-secondary decreaseBtn">−</button>
+                    <span class="fw-bold">${item.quantity}</span>
+                    <button class="btn btn-sm btn-outline-secondary increaseBtn">+</button>
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="fw-bold">${item.price * item.quantity} EGP</div>
+                <button class="btn btn-sm btn-link text-danger p-0 removeBtn">Remove</button>
+            </div>
+            
+        `;
+        container.appendChild(div);
+
+        const removeBtn = div.querySelector(".removeBtn");
+        removeBtn.addEventListener(("click"), async () => {
+            await removeFromCart(item.id);
+            const items = await getCart();
+            displayCart(items);
+        });
+
+
+        const decreaseBtn = div.querySelector(".decreaseBtn");
+        decreaseBtn.addEventListener("click", async () => {
+            decreaseBtn.disabled = true;
+
+            await setQuantity(item.id, item.quantity - 1);
+
+            const items = await getCart();
+            displayCart(items);
+
+            decreaseBtn.disabled = false;
+        });
+
+        const increaseBtn = div.querySelector(".increaseBtn");
+        increaseBtn.addEventListener("click", async () => {
+            increaseBtn.disabled = true;
+
+            await setQuantity(item.id, item.quantity + 1);
+
+            const items = await getCart();
+            displayCart(items);
+
+            increaseBtn.disabled = false;
+        });
+
+    }
+    //total
+    const totalDiv = document.createElement("div");
+    totalDiv.className = "d-flex justify-content-between fw-bold border-top pt-3 mt-2";
+    totalDiv.innerHTML = `Total: ${totalPrice} EGP`;
+    container.appendChild(totalDiv);
+}
+
+async function removeFromCart(id) {
+    const items = await db.from("cart_items").delete().eq("id", id);
+    if (items.error) {
+        console.log("delete error", items.error);
+    }
+}
+
+//---------------------------------------fisplay products-------------------------------------------------------------------//
+
+function displayFilteredProducts(products) {
+
+    const container = document.getElementById("products-container");
+    container.innerHTML = "";
+    for (let i = 0; i < products.length; i++) {
+        const product = products[i];
+
+        const col = document.createElement("div");
+        col.className = "col-6 col-md-4 col-lg-3 mb-4";
+        col.innerHTML = `
+            <div class="card perfumes-card h-100">
+             
+                <div class="img-wrapper mx-auto d-block">
+  <img class="card-img-top product-img main-img" src="${product.image}">
+  <img class="card-img-top product-img hover-img" src="${product.image2}">
+</div>
+                
+                <div class="card-body">
+                    <h5 class="card-title text-center pt-3">${product.name}</h5>
+                    <p class="card-text text-center">${product.price} EGP</p>
+                    <button type="button" class="btn add-to-cart d-block mx-auto">Add to Cart</button>
+                </div>
+            </div>
+        `;
+        container.appendChild(col);
+
+        const btn = col.querySelector(".add-to-cart");
+
+        btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            await addToCart(product);
+            btn.disabled = false;
+
+            await updateBadge();
+            const offcanvasCart = document.getElementById("offcanvasCartIcon");
+            offcanvasCart.click();
+
+
+        });
+    }
+};
+
+
+
+//--------------------------------------------Family filters---------------------------------------------//
+function getSelectedFamily() {
+    let selectedFamily = [];
+    const checkedBoxes = document.querySelectorAll("[data-family]:checked")//nodelist
+    for (let i = 0; i < checkedBoxes.length; i++) {
+        selectedFamily.push(checkedBoxes[i].dataset.family);
+    }
+    console.log(selectedFamily);
+    return selectedFamily;
+}
+
+
+function filterProductsByFamily(checkedBoxes) {
+    let familyFiltered = [];
+
+
+    for (let i = 0; i < products.length; i++) {
+        for (let j = 0; j < checkedBoxes.length; j++) {
+            if (products[i].family.toLowerCase() === checkedBoxes[j].toLowerCase()) {
+                familyFiltered.push(products[i]);
+                break;
+            }
+        }
+    }
+    return familyFiltered;
+}
+
+const boxes = document.querySelectorAll("[data-family]");
+
+
+for (let i = 0; i < boxes.length; i++) {
+    boxes[i].addEventListener("change", () => {
+
+
+        const selectedFamily = getSelectedFamily();
+
+
+        if (selectedFamily.length === 0) {
+            displayFilteredProducts(products);
+        } else {
+            const filteredFamily = filterProductsByFamily(selectedFamily);
+            displayFilteredProducts(filteredFamily);
+        }
+    });
+}
+
+
+
+//-------------------------------------Price filters--------------------------------------------//
+
+function filterByPrice(list) {
+
+    const filteredPrice = [];
+    let input = document.getElementById("priceFilter");
+    let maxPrice = Number(input.value);
+
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].price <= maxPrice) {
+            filteredPrice.push(list[i]);
+        }
+    }
+
+    return filteredPrice;
+}
+
+function identifyMinPrice() {
+
+
+    let input = document.getElementById("priceFilter");
+    let output = document.getElementById("priceStart")
+    output.textContent = input.value;
+
+}
+
+//------------------------------------event listeners--------------------------------//
+
+const priceFilter = document.getElementById("priceFilter");
+const filterbutton = document.getElementById("filter-button");
+const removeFilterButton = document.getElementById("removefilter-button");
+
+
+priceFilter.addEventListener("input", identifyMinPrice)
+filterbutton.addEventListener("click", applyFilters);
+removeFilterButton.addEventListener("click", removeFilters)
+
+
+function applyFilters() {
+
+    let filtered = products;
+
+    const selectedFamilies = getSelectedFamily();
+
+    if (selectedFamilies.length > 0) {
+        filtered = filterProductsByFamily(selectedFamilies);
+    }
+
+    filtered = filterByPrice(filtered);
+
+    displayFilteredProducts(filtered);
+}
+
+function removeFilters() {
+
+    const boxes = document.querySelectorAll("[data-family]");
+    for (let i = 0; i < boxes.length; i++) {
+        boxes[i].checked = false;
+    }
+
+    const priceInput = document.getElementById("priceFilter");
+    priceInput.value = priceInput.max;
+
+    identifyMinPrice();
+
+    displayFilteredProducts(products);
+}
+
+document.addEventListener("click", async () => {
+
+});
+
+
+// Source - https://stackoverflow.com/a/38338208
+// Posted by HaukurHaf
+// Retrieved 2026-02-21, License - CC BY-SA 3.0
+
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+checkoutBtn.addEventListener("click", function () {
+    document.location.href = "checkout.html";
+});
+
+//-----------------------------------------------------------------------------------------//
+function familyCount() {
+
+
+    const counts = {};
+
+
+    for (let i = 0; i < products.length; i++) {
+
+        if (counts[products[i].family.toLowerCase()]) {
+            counts[products[i].family.toLowerCase()]++;
+        }
+        else {
+            counts[products[i].family.toLowerCase()] = 1;
+        }
+    }
+    return counts;
+}
+
+//------------------------event listener for cart--------------------------------//
+
+const cartIcon = document.getElementById("offcanvasCartIcon");
+
+cartIcon.addEventListener("click", async () => {
+    const items = await getCart();
+    displayCart(items);
+});
+updateBadge();
+
+//-------------------checout--------------------------------//</script>
+
+</body>
+
+</html>

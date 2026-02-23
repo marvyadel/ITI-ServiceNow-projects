@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blush & Bloom | Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css"
+        integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <meta name="theme-color" content="#7952b3">
+
+
+
+    <style>
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+
+        }
+
+        .checkout_logo img {
+            height: 150px;
+        }
+
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem;
+            }
+        }
+
+        h4 {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(96, 89, 79);
+        }
+
+        .form-label {
+            font-size: 18px;
+            color: rgb(53, 46, 46);
+        }
+
+        .form-control {
+            padding: 10px;
+        }
+
+        .form-select {
+            padding: 10px;
+        }
+
+        .list-group-item {
+            border: none;
+        }
+
+        .badge {
+            background-color: rgb(148, 139, 132);
+        }
+
+        .btn {
+            background-color: rgb(148, 139, 132);
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: rgb(107, 41, 41);
+
+        }
+
+        .cartSummary {
+            color: rgb(148, 139, 132)
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+    <div class="container">
+        <div class="checkout_logo text-center py-5">
+            <span class="logo"><a href="homePage.html" class="logo">
+                    <img src="blush-bloom-logo-beige (1).png" alt="Blush & Bloom">
+                </a></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <main>
+
+            <div class="row g-5">
+                <div class="col-md-5 col-lg-4 order-md-last">
+                    <h4 class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="cartSummary">Cart Summary</span>
+                        <span class="badge " id="checkoutCount">0</span>
+                    </h4>
+                    <ul class="list-group mb-3" id="checkoutList">
+
+                    </ul>
+                    <form class="card p-2">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Promo code">
+                            <button type="submit" class="btn btn-secondary">Redeem</button>
+                        </div>
+                    </form>
+                    <ul class="list-group mt-3">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Subtotal</span>
+                            <strong id="subtotal">0 EGP</strong>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Shipping</span>
+                            <strong id="shipping">65 EGP</strong>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between fw-bold">
+                            <span>Total (EGP)</span>
+                            <strong id="total">0 EGP</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-7 col-lg-8">
+                    <h4 class="mb-3">Billing address</h4>
+                    <form class="needs-validation" id="checkoutForm">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="firstName" class="form-label">First name</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    Valid first name is required.
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="lastName" class="form-label">Last name</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    Valid last name is required.
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email <span class="text-muted"></span></label>
+                                <input type="email" class="form-control" id="email" placeholder="you@example.com"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address for shipping updates.
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="address" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="address" placeholder="" required>
+                                <div class="invalid-feedback">
+                                    Please enter your shipping address.
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+
+                                <input type="text" class="form-control" id="address2" placeholder="Apartment or suite">
+                            </div>
+
+                            <div class="col-md-5">
+                                <label for="governorate" class="form-label">Governorate</label>
+                                <select class="form-select" id="governorate" required>
+                                    <option value="">Choose...</option>
+                                    <option>Cairo</option>
+                                    <option>ALexandria</option>
+                                    <option>Mansoura</option>
+                                    <option>Asyut</option>
+                                    <option>Minya</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select a valid governorate.
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="city" class="form-label">CIty</label>
+                                <input type="text" class="form-control" id="city" placeholder="City">
+                                <div class="invalid-feedback">
+                                    Please provide a valid city.
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="zip" class="form-label">Zip</label>
+                                <input type="text" class="form-control" id="zip" placeholder="" required>
+                                <div class="invalid-feedback">
+                                    Zip code required.
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="same-address">
+                            <label class="form-check-label" for="same-address">Shipping address is the same as my
+                                billing address</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="save-info">
+                            <label class="form-check-label" for="save-info">Save this information for next time</label>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Payment</h4>
+
+                        <div class="my-3">
+                            <div class="form-check">
+                                <input id="credit" name="paymentMethod" type="radio"
+                                    class="form-check-input bg-secondary" checked required>
+                                <label class="form-check-label" for="cash">Cash on Delivery</label>
+                            </div>
+
+                        </div>
+
+
+
+                        <hr class="my-4">
+
+                        <button class="w-100 btn completeOrderBtn btn-lg" type="submit">Complete Order</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="my-5 pt-5 text-muted text-center text-small">
+            <p class="mb-1">Blush & Bloom</p>
+            <ul class="list-inline">
+                <li class="list-inline-item"><a href="#">Privacy</a></li>
+                <li class="list-inline-item"><a href="#">Terms</a></li>
+                <li class="list-inline-item"><a href="#">Support</a></li>
+            </ul>
+        </footer>
+    </div>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script >const SUPABASE_URL = 'https://zethhpxkrknxetxlvbvx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpldGhocHhrcmtueGV0eGx2YnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0NDg3MzUsImV4cCI6MjA4NzAyNDczNX0.3bJHAwuu4GBpOdVMYYf1pycuRpQNh71dBnAwaIMfWIQ';
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function getSessionId() {
+    let id = localStorage.getItem('bb_session');
+
+    if (!id) {
+        id = 'sess_' + Math.random().toString(36).slice(2, 14) + '_' + Date.now();
+        localStorage.setItem('bb_session', id);
+    }
+
+    return id;
+}
+
+const SESSION_ID = getSessionId();
+
+
+async function displaycheckOut() {
+
+    const checkoutList = document.getElementById("checkoutList");
+    const checkoutCount = document.getElementById("checkoutCount");
+    const subtotalNum = document.getElementById("subtotal");
+    const shippingNum = document.getElementById("shipping");
+    const totalNum = document.getElementById("total");
+
+    const cart = await db.from("cart_items").select("*").eq("session_id", SESSION_ID);
+
+    if (cart.error) {
+        console.log("fetch error", cart.error);
+        return;
+    }
+    const items = cart.data;
+
+    checkoutList.innerHTML = "";
+    if (items.length === 0) {
+        checkoutList.innerHTML = `
+        <p class="text-center text-muted mt-4">Cart is Empty</p>`;
+        checkoutCount.textContent = "0";
+        subtotalNum.textContent = "0 EGP";
+        totalNum.textContent = "0 EGP";
+        return;
+    }
+
+    let totalQuantity = 0;
+    let subtotal = 0;
+
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+
+        totalQuantity = totalQuantity + item.quantity;
+        subtotal = subtotal + item.price * item.quantity;
+
+        const list = document.createElement("li");
+        list.className = "list-group-item d-flex justify-content-between align-items-center";
+        list.innerHTML = `
+            <img src="${item.image}" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+            <div>
+              <h6 class="my-0">${item.name}</h6>
+              <small class="text-muted">${item.quantity}</small>
+            </div>
+            <span class="text-muted">${item.price}</span>
+        `;
+        checkoutList.appendChild(list);
+    }
+    const shipping = 65;
+
+    checkoutCount.textContent = totalQuantity.toString();
+    subtotalNum.textContent = subtotal;
+    shippingNum.textContent = shipping;
+    totalNum.textContent = subtotal + shipping
+
+}
+document.addEventListener("DOMContentLoaded", displaycheckOut);
+(function () {
+    'use strict'
+
+    // Fetch all the forms we want to apply custom Bootstrap validation styles to
+    var forms = document.querySelectorAll('.needs-validation')
+
+    // Loop over them and prevent submission
+    Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+
+                form.classList.add('was-validated')
+            }, false)
+        })
+})()
+
+
+async function completeOrder() {
+    const firstName = document.getElementById("firstName").value;
+    const lastName = document.getElementById("lastName").value;
+    const email = document.getElementById("email").value;
+    const address = document.getElementById("address").value;
+    const city = document.getElementById("city").value;
+    const governorate = document.getElementById("governorate").value;
+
+    const cart = await db.from("cart_items").select("*").eq("session_id", SESSION_ID);
+
+    if (cart.error) {
+        console.log("fetch error", cart.error);
+        return;
+    }
+    const items = cart.data;
+    if (items.length === 0) {
+        alert("cart is empty");
+    }
+    let subtotal = 0;
+    let total;
+    for (let i = 0; i < items.length; i++) {
+        subtotal += items[i].price * items[i].quantity;
+    }
+    const shipping = 65;
+    total = subtotal + shipping;
+
+    const itemsAsText = JSON.stringify(items);
+
+    const cartInserted = await db.from("placed_orders").insert({
+        session_id: SESSION_ID,
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+        address: address,
+        city: city,
+        governorate: governorate,
+        subtotal: subtotal,
+        total: total,
+        items: itemsAsText,
+    })
+    if (cartInserted.error) {
+        console.log("insert error", cartInserted.error);
+        return;
+    }
+
+    const orderSummary = {
+        firstName,
+        lastName,
+        email,
+        address,
+        city,
+        governorate,
+        subtotal,
+        shipping,
+        total,
+        items: items.map(i => ({
+            name: i.name,
+            price: i.price,
+            quantity: i.quantity,
+            image: i.image
+        }))
+    };
+
+    sessionStorage.setItem("bb_last_order", JSON.stringify(orderSummary));
+
+
+
+
+    const deleted = await db.from("cart_items").delete().eq("session_id", SESSION_ID);
+    if (deleted.error) {
+        console.log("delete error", deleted.error);
+        return;
+    }
+    window.location.href = "orderCompleteMessage.html";
+
+}
+
+var form = document.getElementById("checkoutForm");
+function handleForm(event) {
+    event.preventDefault();
+    completeOrder();
+}
+if (form) {
+    form.addEventListener("submit", handleForm);
+}</script>
+</body>
+
+</html>

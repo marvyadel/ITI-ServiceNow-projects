@@ -1,0 +1,156 @@
+.faq {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+ .faq img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+           
+            animation: zoom 6s ease;
+        }
+
+
+
+@keyframes zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.faq .caption .title h2{
+  
+  color: black;
+  padding-top: 80px;
+  padding-left:30px ;
+  font-style: italic;
+  
+
+}
+.faq .caption {
+  z-index: 2;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ text-align: center;
+  position: absolute;
+  color: white;
+}
+
+.faq .caption h1 {
+  font-size: 60px;
+  color: white;
+animation: fadeDown 1.5s ease;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+.faq .caption p {
+  font-size: 20px;
+  color: white;
+ animation: fadeUp 1.5s ease;
+  
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-section {
+      position: relative; 
+      z-index: 1;
+      max-width: 780px; 
+      margin: 0 auto;
+      padding: 0 1rem 5rem;
+    }
+
+.faq-item {
+      background: rgba(208, 201, 201, 0.673);
+      border: 1px solid rgba(0, 0, 0, 0);
+      border-radius: 14px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.0);
+      animation: fadeUp 0.4s ease both;
+    }
+
+   
+ .faq-question {
+      width: 100%;
+       background: none; 
+       border: none;
+      padding: 1.2rem 1.5rem;
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between;
+      gap: 1rem; 
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.95rem;
+       font-weight: 500;
+      text-align: left;
+     
+    }
+
+    .faq-icon {
+      width: 28px;
+       height: 28px; 
+      border-radius: 50%;
+      border: 1px solid ;
+      display: flex;
+       align-items: center; 
+      justify-content: center;
+      flex-shrink: 0; 
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    
+.faq-answer {
+      max-height: 0; 
+      overflow: hidden;
+      padding: 0 1.5rem;
+    }
+
+.faq-answer.open {
+      max-height: 300px;
+      padding: 0 1.5rem 1.3rem;
+    }
+
+    .faq-answer p {
+      font-size: 0.88rem; 
+      font-weight: 300;
+       line-height: 1.8;
+        margin: 0;
+      border-top: 1px solid ;
+      padding-top: 1rem;
+    }
+
+    .faq-category-title{
+        font-weight: 400;
+    }

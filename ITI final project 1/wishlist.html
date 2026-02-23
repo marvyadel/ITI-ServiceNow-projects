@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blush & Bloom | wishlist</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+<link rel="stylesheet" href="home.css" />
+<link rel="stylesheet" href="wishlist.css"/>
+  </head>
+<body>
+
+<!--Navbar-->
+    <nav class="navbar navbar-expand-lg position-absolute w-100 navbar-dark py-3 sticky-top">
+        <div class="container">
+           <!--<a href="#" class="navbar-brand"></a>-->
+           <span class="logo"><a href="file:///E:/ITI%20serviceNow/ITI%20final%20project%201/homePage.html" class="logo">
+  <img src="blush-bloom-logo-beige (1).png" alt="Blush & Bloom">
+</a></span>
+           <button 
+                class="navbar-toggler"
+                type="button" 
+                data-bs-toggle="offcanvas" 
+                data-bs-target="#navmenu"
+>
+             <span class="navbar-toggler-icon"></span>
+            </button>
+           <div class="offcanvas offcanvas-start" tabindex="-1" id="navmenu">
+            <div class="offcanvas-header">
+                <button type="button" class="btn-close fw-bold " data-bs-dismiss="offcanvas">X</button>
+            </div>
+            <div class="offcanvas-body">
+
+    
+                <ul class="navbar-nav ms-auto gap-3">
+                                <div class="dropdown">
+  <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Our Products
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="candles.html">Scented Candles</a></li>
+    <li><a class="dropdown-item" href="perfumes.html">Perfumes</a></li>
+    <li><a class="dropdown-item" href="allProducts.html">All Products</a></li>
+  </ul>
+</div>
+                   <!-- <li class="nav-item">
+                       <a href="#home" class="nav-link">Home</a>
+                   </li> -->
+                   <li class="nav-item">
+                       <a href="about_us.html" class="nav-link" >About Us</a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="offers.html" class="nav-link">Offers</a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="contact_us.html" class="nav-link " aria-current="page">Contact Us</a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="FAQs.html" class="nav-link " aria-current="page">FAQs</a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="wishlist.html" class="nav-link active"><i class="fa-regular fa-heart"></i></a>
+                   </li>
+                   <li class="nav-item">
+                       <a href="checkout.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i></a>
+                   </li>
+                   
+               </ul>
+            </div>
+           </div>
+               
+           </div>
+        </div>
+    </nav>
+
+    <!-- upper img -->
+  <section class="wishlist ">
+    <img src="wishlistt.jpg" class=" w-100" >
+    <div class="wishlist caption px-3  ">
+          <h1 class="display-5 fw-light text-center">WISH LIST</h1>
+        </div>
+    
+ 
+</section>
+
+<section style="background-color: rgba(241,241,212,0.884); padding: 3rem 0;">
+    <div class="container">
+
+      <!-- Item count -->
+      <p class="text-center mb-4" style="color:#7a5555; font-size:0.9rem; letter-spacing:0.1em;">
+        You have <strong id="wishlistCount">0</strong> saved items
+      </p>
+
+      <!-- Cards appear here -->
+      <div class="row g-4 justify-content-center" id="wishlistGrid"></div>
+
+      <!-- Empty state — shown when wishlist is empty -->
+      <div id="emptyState">
+        
+        <h3 class="text-center">Your wishlist is empty</h3>
+        <p class="text-center" style="color:#7a5555; ">Go back and click ♡ on products you love</p>
+        
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+     <!-- Footer -->
+    <footer class="text-center text-lg-start mt-5 text-muted footercolor w-100">
+        <!-- Section: Social media -->
+        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom socialmedia">
+            <!-- Left -->
+            <div class="me-5 d-none d-lg-block">
+                <span>Get connected with us on social networks:</span>
+            </div>
+            <!-- Left -->
+
+            <!-- Right -->
+            <div>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-tiktok "></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+
+            </div>
+            <!-- Right -->
+        </section>
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section class="footerlinks">
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            <i class="fas fa-gem me-3"></i>Blush & Bloom
+                        </h6>
+                        <p>
+
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Products
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Candles</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Fragrances</a>
+                        </p>
+                        <p>
+                            <a href="offers.html" class="text-reset">Offers</a>
+                        </p>
+                        <p>
+                            <a href="about_us.html" class="text-reset">About Us</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+                        <p><i class="fas fa-home me-3"></i> New Cairo, Egypt</p>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i>
+                            blush&bloom@gmail.com
+                        </p>
+                        <p><i class="fas fa-phone me-3"></i> + 010 265 673 22</p>
+                        <!-- <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>-->
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+    </footer>
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    
+    const SUPABASE_URL = 'https://zethhpxkrknxetxlvbvx.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpldGhocHhrcmtueGV0eGx2YnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0NDg3MzUsImV4cCI6MjA4NzAyNDczNX0.3bJHAwuu4GBpOdVMYYf1pycuRpQNh71dBnAwaIMfWIQ';
+
+    const { createClient } = supabase;
+    const db = createClient(SUPABASE_URL, SUPABASE_KEY); 
+
+    /*  Session ID  same key as candles.html  */
+    function getSessionId() {
+      let id = localStorage.getItem('bb_session');
+      if (!id) {
+        id = 'sess_' + Math.random().toString(36).slice(2, 14) + '_' + Date.now();
+        localStorage.setItem('bb_session', id);
+      }
+      return id;
+    }
+    const SESSION_ID = getSessionId();
+
+   
+
+    function showEmpty() {
+      document.getElementById('wishlistGrid').innerHTML = '';
+      document.getElementById('wishlistCount').textContent = '0';
+      document.getElementById('emptyState').style.display = 'block';
+    }
+
+    /* Render product cards  */
+    function renderCards(products) {
+      const grid = document.getElementById('wishlistGrid');
+
+      if (!products || products.length === 0) {
+        showEmpty();
+        return;
+      }
+
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('wishlistCount').textContent = products.length;
+
+      grid.innerHTML = products.map(p => `
+        <div class="col-md-4 col-sm-6 col-lg-3" id="wish-col-${p.id}">
+          <div class="card h-100 shadow text-center" style="background-color:beige;">
+            <div class="position-relative">
+              <img src="${p.image_url}" class="card-img-top p-3" alt="${p.name}"
+                   onerror="this.src='candle1.jpg'"/>
+              <button onclick="removeFromWishlist(${p.id}, this)"
+                      style="position:absolute; top:12px; right:12px;
+                             width:36px; height:36px; border-radius:50%;
+                             background:white; border:1px solid #ddd;
+                             display:flex; align-items:center; justify-content:center;
+                             cursor:pointer; font-size:1rem; z-index:10;">
+                <i class="bi bi-heart-fill" style="color:rgb(193,39,90);"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">${p.name}</h5>
+              <p class="card-text text-muted">${p.price} $</p>
+              <button class="btn btn-success w-100"
+                      data-id="${p.id}"
+                      data-name="${p.name}"
+                      data-price="${p.price}"
+                      onclick="addToCart(this)">
+                <i class="bi bi-bag-plus me-1"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /*  Remove from wishlist  */
+    async function removeFromWishlist(productId, btn) {
+      btn.disabled = true;
+
+      const { error } = await db.from('wishlist').delete()
+        .eq('session_id', SESSION_ID)
+        .eq('product_id', productId);
+
+      if (!error) {
+        const col = document.getElementById('wish-col-' + productId);
+        if (col) {
+         
+          col.remove();
+
+       const countEl = document.getElementById('wishlistCount');
+      let count = parseInt(countEl.textContent);
+      countEl.textContent = count - 1;
+
+     
+      if (count - 1 === 0) {
+        showEmpty();
+      }
+    
+        }
+      } else {
+        console.error('Remove error:', error.message);
+        btn.disabled = false;
+      }
+    }
+
+    /*  Add to cart  */
+    async function addToCart(btn) {
+      const productId = parseInt(btn.dataset.id);
+      const name  = btn.dataset.name;
+      const price = parseFloat(btn.dataset.price);
+
+      btn.disabled = true;
+
+      const { data: cartRows, error: fetchError } = await db
+        .from('cart')
+        .select('id, quantity')
+        .eq('session_id', SESSION_ID)
+        .eq('product_id', productId);
+
+      if (fetchError) {
+        btn.innerHTML = '<i class="bi bi-bag-plus me-1"></i> Add to Cart';
+        btn.disabled = false;
+        return;
+      }
+
+      if (cartRows.length > 0) {
+        await db.from('cart')
+          .update({ quantity: cartRows[0].quantity + 1 })
+          .eq('id', cartRows[0].id);
+      } else {
+        await db.from('cart').insert({
+          session_id: SESSION_ID,
+          product_id: productId,
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = 'Add to Cart';
+    }
+
+   window.addEventListener('DOMContentLoaded', async () => {
+
+  
+  const { data: wishlistRows, error: wErr } = await db
+    .from('wishlist')
+    .select('product_id')
+    .eq('session_id', SESSION_ID);
+
+  if (wErr || !wishlistRows || wishlistRows.length === 0) {
+    showEmpty();
+    return;
+  }
+
+  const productIds = wishlistRows.map(r => r.product_id);
+
+  const { data: products, error: pErr } = await db
+    .from('products')
+    .select('*')
+    .in('id', productIds);
+
+  if (pErr || !products) {
+    showEmpty();
+    return;
+  }
+
+  renderCards(products);
+});
+
+    
+  </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/regular.min.js" integrity="sha512-Zq4D1wxoa4GRA5ejM+34rZkeuuKX8Xq9rIsfsX2yH3NKG4SyJT8BjLFIIQSgN7F8oe2IIHlGbVsDzdTgjB1lgA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  </body>
+
+</html>
