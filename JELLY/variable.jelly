@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<j:jelly trim="false" xmlns:j="jelly:core">
+  <j:new className="java.util.ArrayList" var="list"/>  
+  <j:invoke on="${list}" method="add"><j:arg value="marvy"/></j:invoke>
+  <j:invoke on="${list}" method="add"><j:arg value="mrmr"/></j:invoke>
+  <j:invoke on="${list}" method="add"><j:arg value="john"/></j:invoke>
+ 
+  <html>
+    <head>
+      <meta charset="UTF-8"/>
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"/>
+    </head>
+    <body>
+      <table class="table ">
+        <thead>
+          <tr class="thead-dark text-danger-emphasis">
+            <th scope="col " >#</th>
+            <th scope="col">Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <j:forEach items="${list}" var="name" varStatus="status">
+            <tr>
+              <th scope="row" >${status.index + 1}</th>
+              <td >${name}</td>
+            </tr>
+          </j:forEach>
+        </tbody>
+      </table>
+    </body>
+  </html>
+
+<j:new className="java.util.Date" var="now"/>
+Current date and time: ${now}<br/>
+<j:new className="java.text.SimpleDateFormat" var="formatter">
+  <j:arg value="yyyy-MM-dd HH:mm:ss"/>
+</j:new>
+<j:invoke on="${formatter}" method="format" var="formattedDate">
+  <j:arg value="${now}"/>
+  </j:invoke>
+Formatted date and time: ${formattedDate}
+
+
+<j:new className="java.text.SimpleDateFormat" var="formatterTime">
+
+  <j:arg value="HH:mm"/>
+  </j:new>
+<j:invoke on="${formatterTime}" method="format" var="formattedTime">
+    <j:arg value="${now}"/>
+    </j:invoke>
+    formatted time : ${formattedTime}
+
+
+
+
+<!-- task1 -->
+
+<j:new className="java.text.SimpleDateFormat" var="formatterDate">       
+    <j:arg value="yyyy HH:mm:ss"/>
+</j:new>
+    
+    <j:invoke on="${formatterDate}" method="parse" var="date">
+    <j:arg value="2026 10:30:45"/>
+</j:invoke>
+
+<!-- append -->
+<j:invoke on="${formatterDate}" method="format" var="formattedDate">
+    <j:arg value="${date}"/>
+</j:invoke>
+      formatted date : ${formattedDate}
+
+
+
+<!-- task 2 -->
+
+<j:new className="java.util.Random" var="random"/>
+
+<j:invoke on="${random}" method="nextInt" var="randomNumber">
+    <j:arg type="int" value="100"/>
+</j:invoke>
+between 1 and 100: ${randomNumber}
+
+
+</j:jelly>

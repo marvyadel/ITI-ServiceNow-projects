@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<j:jelly trim="false" xmlns:j="jelly:core">
+
+<!-- task1 -->
+
+<j:new className="java.text.SimpleDateFormat" var="formatterDate">       
+    <j:arg value="yyyy HH:mm:ss"/>
+</j:new>
+    
+    <j:invoke on="${formatterDate}" method="parse" var="date">
+    <j:arg value="2026 10:30:45"/>
+</j:invoke>
+
+<!-- append -->
+<j:invoke on="${formatterDate}" method="format" var="formattedDate">
+    <j:arg value="${date}"/>
+</j:invoke>
+      formatted date : ${formattedDate}
+
+
+
+<!-- task 2 -->
+
+<j:new className="java.util.Random" var="random"/>
+
+<j:invoke on="${random}" method="nextInt" var="randomNumber">
+    <j:arg type="int" value="100"/>
+</j:invoke>
+between 1 and 100: ${randomNumber}
+
+</j:jelly>
