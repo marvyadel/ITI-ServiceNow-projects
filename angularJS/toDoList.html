@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Todo List </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+      body {
+        background-color: rgb(82, 82, 144);
+      }
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+        color: white;
+        font-family: 'Courier New', Courier, monospace;
+        
+    }
+    .btn-primary{
+        background-color: rgb(29, 29, 60);
+        border: none;
+    }
+
+    .add-btn {
+        display: flex;
+        justify-content: center;
+    }
+    </style>
+</head>
+<body>
+ 
+     <div ng-app="myApp" class="container mt-5" ng-controller="myController">
+
+        <h1 class="header">Todo List</h1>
+    
+        <todo-list tasks="tasks"></todo-list>
+    </div>
+
+
+
+</body>
+<script>
+    var app = angular.module("myApp", []);
+app.controller("myController", function ($scope) {
+
+  $scope.tasks= [];
+ 
+});
+
+
+app.directive("todoList", function () {
+  return {
+    scope: {tasks: "=" },
+    template: `
+      <input type="text"class="form-control mb-2" placeholder="New task" ng-model="newTask">
+     <div class="add-btn">
+      <button class="btn btn-primary mb-3" ng-click="addTask()">
+        Add
+      </button>
+</div>
+      <ul class="list-group">
+        <li class="list-group-item" ng-repeat="task in tasks" ng-class="{'text-decoration-line-through': task.completed }">
+
+          <input type="checkbox" ng-model="task.completed">
+            {{ task.title }}
+          <button class="btn btn-danger btn-sm float-end" ng-click="removeTask($index)"> x </button>
+        </li>
+      </ul>
+    `,
+    link: function ($scope) {
+        $scope.addTask = function () {
+            if ($scope.newTask) {
+            $scope.tasks.push({ title: $scope.newTask, completed: false });
+            $scope.newTask = "";
+            }
+        };
+    
+        $scope.removeTask = function (index) {
+            $scope.tasks.splice(index, 1);
+        };
+        }
+    };
+});
+
+
+</script>
+</html>

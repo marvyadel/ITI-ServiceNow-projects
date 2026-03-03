@@ -1,0 +1,97 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+    <div class ="container mt-5" ng-app="myApp" ng-controller="myController">
+        <form name="form" ng-submit="submitForm()" novalidate>
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" ng-model="formData.name" required>
+                <small class="text-danger" ng-show="form.name.$touched && form.name.$invalid">Please enter your name</small>
+            </div>
+            <div class="mb-3">
+                <label for ="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" ng-model="formData.email" required>
+                <small id="emailHelp" class="form-text text-muted" ng-if="form.email.$error.required">Email is required.</small>
+                <small id="emailHelp" class="form-text text-muted" ng-if="form.email.$error.email">Please enter a valid email address</small>
+            </div>
+            <button type="submit" class="btn btn-primary" ng-disabled="form.$invalid">Submit</button>
+                </form>
+       <table class ="table tble-striped">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                 <th scope="col">Created at</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="user in users">
+                <th scope="row">{{$index + 1}}</th>
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.created_at}}</td>
+            </tr>
+        </tbody>
+         </table>
+    </div>
+    <script>
+        let app = angular.module("myApp", []);
+        app.controller("myController", function($scope, userService) {
+
+   $scope.users=[];
+   $scope.formData = {};
+  userService.getUsers()
+.then(function(response) {
+    $scope.users = response.data;
+    console.log("Users fetched successfully:", $scope.users);
+});
+
+
+$scope.submitForm = function() {
+    if ($scope.formData.name && $scope.formData.email) {
+        const newUser = {
+            name: $scope.formData.name,
+            email: $scope.formData.email,
+            created_at: new Date().toISOString()
+        };
+        userService.creatUser(newUser)
+        .then(function(response) {
+            console.log("User added successfully:", response.data);
+            $scope.users.push(response.data);
+            $scope.formData = {};
+            // $scope.form.$setPristine();
+            // $scope.form.$setUntouched();
+        })
+    
+    }
+};
+        });
+    app.service("userService", function($http) {
+        const apiLink = "https://spnuxpfrtluagbirquiv.supabase.co/rest/v1/users";
+        const apiKey = "sb_publishable_iBx7OvsnV3GiQw4FKLhWKA_p4QpRnKo";
+        const headers = {
+            "apikey": apiKey,   
+            "Authorization": "Bearer " + apiKey,
+            "Content-Type": "application/json"
+    }
+   this.getUsers = function() {
+        return $http.get(apiLink, { headers: headers });
+    }
+    this.creatUser = function(user) {
+        return $http.post(apiLink, user, { headers: headers });
+    }
+    });
+    </script>
+
+</body>
+</html>
+    
